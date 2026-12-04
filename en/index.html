@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Wolt Services — computer repair & IT services in Saint-Martin</title>
+<meta name="description" content="PC repair, remote assistance, Windows → Linux migration, custom builds, self-hosting, data recovery. Wolt Services — Saint-Martin and remote.">
+<meta name="theme-color" content="#111110">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="owl.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+:root{
+  --black:#111110; --white:#fff; --ink-soft:rgba(255,255,255,.82);
+  --ink-dim:rgba(255,255,255,.58); --line:rgba(255,255,255,.2);
+  --line-strong:#fff; --accent:#FFB01F; --sidebar:62px;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --condensed:'Barlow Condensed','Arial Narrow',sans-serif;
+  --display:'Anton','Arial Black',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--black);color:var(--white);font-family:var(--mono);overflow-x:hidden;cursor:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex="-1"]:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+body::before{content:'';position:fixed;inset:0;z-index:1000;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px 200px}
+.skip{position:fixed;left:-9999px;top:1rem;z-index:10001;background:var(--white);color:var(--black);padding:.7rem 1rem}
+.skip:focus{left:1rem}
+.page-shell{display:flex;align-items:flex-start;min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);height:100vh;border-right:2px solid var(--white);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:2rem 0;z-index:100;background:var(--black)}
+.sidebar__logo{font-family:var(--display);font-size:.92rem;letter-spacing:.08em;writing-mode:vertical-lr;transform:rotate(180deg)}
+.sidebar__nav{display:flex;flex-direction:column;align-items:center;gap:2rem}
+.sidebar__nav a{font-size:.75rem;min-width:28px;min-height:44px;display:flex;align-items:center;justify-content:center;letter-spacing:.16em;text-transform:uppercase;writing-mode:vertical-lr;transform:rotate(180deg);opacity:.75;transition:opacity .2s ease}
+.sidebar__nav a:hover,.sidebar__nav a.active{opacity:1}
+.sidebar__index{font-size:.75rem;letter-spacing:.1em;writing-mode:vertical-lr;opacity:.75}
+.main{margin-left:var(--sidebar);flex:1;align-self:stretch;min-width:0;overflow:clip;display:flex;flex-direction:column}
+.rule{height:0;width:100%;border:0;border-top:2px solid var(--white)}
+/* Content is visible by default, including when scripts are unavailable. */
+[data-reveal]{opacity:1;transform:none}
+.sticky-label{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;padding:.55rem 4vw;border-bottom:1px solid var(--line);background:rgba(17,17,16,.93);backdrop-filter:blur(6px);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim)}
+#hero{position:relative;min-height:100vh;padding:0 4vw;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+#hero::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:url('owl.jpg');background-image:image-set(url('owl.webp') type('image/webp'),url('owl.jpg') type('image/jpeg'));background-size:cover;background-repeat:no-repeat;background-position:center;opacity:.5}
+#hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(10,10,10,.92) 0%,rgba(10,10,10,.55) 32%,rgba(10,10,10,0) 60%)}
+.hero__head{position:relative;z-index:1;align-self:flex-start;padding-top:8vh}
+.hero__ghost-year{position:absolute;top:4vh;right:0;font-family:var(--display);font-size:clamp(7rem,15vw,15rem);line-height:1;-webkit-text-stroke:1px rgba(255,255,255,.07);color:transparent;pointer-events:none;user-select:none}
+.hero__topbar{position:relative;z-index:1;display:flex;justify-content:space-between;gap:2rem;padding-top:8vh;font-size:.58rem;letter-spacing:.17em;text-transform:uppercase;color:var(--ink-dim)}
+.hero__headline{position:relative;z-index:1;font-family:var(--display);font-size:clamp(2rem,6.8vw,6.25rem);line-height:.95;letter-spacing:-.01em;white-space:normal;color:var(--white);overflow:visible}
+.hero__headline .invert{-webkit-text-stroke:2px var(--white);color:transparent}
+.hero__sub{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:2rem;padding-bottom:6vh}
+.hero__tagline{max-width:56ch;font-family:var(--condensed);font-size:clamp(1.05rem,2vw,1.5rem);font-weight:300;line-height:1.45;letter-spacing:.02em;color:var(--ink-soft)}
+.hero__cta-wrap{min-width:0;max-width:100%;display:flex;flex-direction:column;align-items:flex-end;gap:1rem;flex-shrink:0}
+.hero__scroll{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-dim)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.8rem 1.5rem;border:1px solid var(--white);background:var(--white);color:var(--black);font-size:.8rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;cursor:auto;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:transparent;color:var(--white)}
+.btn-ghost{background:transparent;color:var(--white)}
+.btn-ghost:hover{background:var(--white);color:var(--black)}
+.marquee-strip{overflow:hidden;border-top:2px solid var(--white);border-bottom:2px solid var(--white);padding:.85rem 0;white-space:nowrap;font-family:var(--condensed);font-size:.72rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--ink-dim)}
+.marquee-inner{display:inline-block;animation:p4-marquee 26s linear infinite}
+.marquee-inner span{margin:0 2.2rem}
+@keyframes p4-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+#about{position:relative;display:flex;gap:4vw;align-items:flex-start;overflow:hidden;padding:10vh 4vw}
+.about__bg-num{position:absolute;left:-3vw;top:50%;transform:translateY(-50%);font-family:var(--display);font-size:clamp(22rem,40vw,46rem);line-height:1;-webkit-text-stroke:1px rgba(255,255,255,.13);color:rgba(255,255,255,.025);pointer-events:none;user-select:none}
+.about__label{position:relative;z-index:1;flex-shrink:0;padding-top:.3rem;font-size:.55rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-dim);writing-mode:vertical-lr;transform:rotate(180deg)}
+.about__content{position:relative;z-index:1;display:flex;flex:1;min-width:0;flex-direction:column;gap:3rem}
+.about__text{max-width:70ch;font-family:var(--condensed);font-size:clamp(1.45rem,2.7vw,2.25rem);font-weight:300;line-height:1.4;letter-spacing:.01em}
+.about__text strong{font-weight:700}
+.about__stats{display:flex;flex-wrap:wrap;padding-top:2.5rem;border-top:1px solid var(--line)}
+.stat{display:flex;min-width:110px;flex:1;flex-direction:column;gap:.35rem;padding:0 2.2vw;border-right:1px solid var(--line)}
+.stat:first-child{padding-left:0}.stat:last-child{border-right:0}
+.stat__value{font-family:var(--display);font-size:clamp(2rem,3.4vw,3.1rem);line-height:1}
+.stat__label{font-size:.52rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-dim)}
+#work{padding:0}
+.work__header{display:flex;align-items:baseline;justify-content:space-between;padding:6vh 4vw 4vh}
+.section-title{font-family:var(--display);font-size:clamp(2.5rem,5vw,5rem);line-height:1;letter-spacing:.015em}
+.section-meta{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim)}
+.work__grid{display:grid;grid-template-columns:1.6fr 1fr}
+.work__item{position:relative;display:flex;min-height:38vh;flex-direction:column;justify-content:space-between;gap:2rem;overflow:hidden;padding:4.5vw 4vw;border-top:2px solid var(--white)}
+.work__item:nth-child(1){grid-column:1/-1;min-height:34vh;flex-direction:row;align-items:flex-end;gap:4vw}
+.work__item:nth-child(3){min-height:50vh}.work__item:nth-child(4){border-left:2px solid var(--white)}
+.work__item::before{content:'';position:absolute;inset:0;background:var(--white);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.work__item:hover::before{transform:scaleY(1)}
+.work__item:hover .work__item-content,.work__item:hover .work__item-aside{color:var(--black)}
+.work__item:hover .work__item-desc{color:var(--black);opacity:.72}.work__item:hover .work__item-tag{border-color:rgba(0,0,0,.3);color:var(--black)}
+.work__item-corner{position:absolute;top:1.4rem;right:1.8rem;z-index:1;font-size:.5rem;letter-spacing:.14em;color:var(--ink-dim)}
+.work__item-content,.work__item-aside{position:relative;z-index:1;transition:color .45s ease}.work__item-content{display:flex;flex-direction:column}.work__item:nth-child(1) .work__item-content{flex:1}
+.work__item-num{margin-bottom:1.6rem;font-size:.56rem;letter-spacing:.18em;color:var(--ink-dim)}
+.work__item-title{margin-bottom:1rem;font-family:var(--condensed);font-size:clamp(1.55rem,2.7vw,2.5rem);font-weight:700;line-height:1.02}
+.work__item:nth-child(1) .work__item-title{margin-bottom:0;font-size:clamp(3rem,6.2vw,5.8rem);line-height:.9}
+.work__item-desc{max-width:39ch;font-size:.6rem;font-weight:300;line-height:1.8;color:var(--ink-soft)}
+.work__item-aside{display:flex;min-width:28vw;flex-shrink:0;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:1.3rem}.work__item-aside .work__item-desc{text-align:right}
+.work__item-tag{position:relative;z-index:1;align-self:flex-start;margin-top:2rem;padding:.3rem .7rem;border:1px solid rgba(255,255,255,.3);font-size:.5rem;letter-spacing:.17em;text-transform:uppercase;transition:color .45s,border-color .45s}
+#services{padding:0}
+.services__body{display:grid;grid-template-columns:minmax(0,1fr) 340px}
+.services__left{min-width:0;padding:10vh 4vw}.services__header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:5vh}
+.services__list{display:flex;flex-direction:column}
+.service-row{position:relative;display:grid;grid-template-columns:3ch minmax(0,1fr) auto 1.5rem;align-items:center;gap:1.4rem;width:100%;padding:1.45rem 0;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;cursor:auto;transition:padding-left .25s ease}
+.service-row:hover,.service[open] .service-row{padding-left:1rem}.service-row__num{font-size:.75rem;letter-spacing:.13em;color:var(--ink-dim)}
+.service-row__body{min-width:0;overflow-wrap:anywhere;hyphens:auto}.service-row .title{font-family:var(--condensed);font-size:clamp(1.25rem,2.25vw,2rem);font-weight:600;line-height:1.12;letter-spacing:.015em}.service-row .desc{margin-top:.35rem;font-size:.875rem;font-weight:400;line-height:1.6;color:var(--ink-dim)}
+.tags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.35rem;list-style:none}.tag{padding:.23rem .55rem;border:1px solid rgba(255,255,255,.23);border-radius:999px;font-size:.7rem;letter-spacing:.06em;color:var(--ink-dim);white-space:nowrap}
+.service-row__arrow{font-size:1rem;color:var(--ink-dim);transition:transform .25s,color .25s}.service-row:hover .service-row__arrow,.service[open] .service-row__arrow{color:var(--white)}.service[open] .service-row__arrow{transform:rotate(90deg)}
+.service-row{list-style:none;cursor:pointer}.service-row::-webkit-details-marker{display:none}
+.service-panel{border-bottom:1px solid var(--line)}
+.service-panel__inner{padding:1.3rem 0 1.8rem calc(3ch + 1.4rem)}
+.sp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.sp-block{min-width:0;overflow-wrap:anywhere;hyphens:auto;padding-top:.8rem;border-top:1px solid var(--line)}.sp-block__label{display:block;margin-bottom:.5rem;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim)}.sp-block__title{font-family:var(--condensed);font-size:1rem;font-weight:600;line-height:1.15}.sp-block__text{margin-top:.3rem;font-size:.875rem;font-weight:300;line-height:1.7;color:var(--ink-soft)}
+.services__right{min-width:0;overflow-wrap:anywhere;hyphens:auto;display:flex;flex-direction:column;gap:2.6rem;padding:10vh 2.5vw;border-left:2px solid var(--white)}.srv-panel__block{display:flex;flex-direction:column;gap:.55rem}.srv-panel__label{display:block;margin-bottom:.3rem;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-dim)}.srv-panel__heading{font-family:var(--condensed);font-size:clamp(1.2rem,1.9vw,1.55rem);font-weight:700;line-height:1.1}.srv-panel__text{font-size:.875rem;font-weight:300;line-height:1.8;color:var(--ink-soft)}.srv-panel__divider{width:100%;height:0;border:0;border-top:1px solid var(--line)}.srv-panel__list{display:flex;flex-direction:column;gap:.6rem;list-style:none}.srv-panel__list li{position:relative;padding-left:1rem;font-size:.875rem;font-weight:400;line-height:1.5;color:var(--ink-soft)}.srv-panel__list li::before{content:'—';position:absolute;left:0;color:var(--ink-dim)}.srv-panel__cta{display:inline-block;margin-top:auto;padding-bottom:.3rem;border-bottom:1px solid rgba(255,255,255,.25);font-size:.8rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;transition:border-color .2s,color .2s}.srv-panel__cta:hover{border-color:var(--white);color:var(--accent)}
+#contact{display:flex;flex-direction:column;gap:5vh;padding:10vh 4vw 6vh}.contact__info{display:grid;grid-template-columns:1fr 1fr;gap:4vw;padding-bottom:5vh;border-bottom:1px solid var(--line)}.contact__info-col{display:flex;flex-direction:column;gap:.7rem}.contact__info-label{margin-bottom:.25rem;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-dim)}.contact__info-value{font-family:var(--condensed);font-size:clamp(1rem,1.6vw,1.3rem);letter-spacing:.03em;color:var(--ink-soft)}.contact__manifesto{align-self:flex-end;max-width:44ch;font-family:var(--condensed);font-size:clamp(1.2rem,2vw,1.7rem);font-weight:300;line-height:1.4;text-align:right;color:var(--ink-dim)}.contact__manifesto em{font-style:normal;font-weight:700;color:var(--white)}.contact__big{margin-right:-4vw;font-family:var(--display);font-size:clamp(6rem,12vw,14rem);line-height:.88;letter-spacing:-.02em;white-space:nowrap}.contact__big a{-webkit-text-stroke:2px var(--white);color:transparent;transition:color .3s}.contact__big a:hover{color:var(--white)}
+.footer-bar{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap;padding-top:4vh;border-top:2px solid var(--white)}.footer-bar__left{display:flex;flex-direction:column;gap:.5rem}.footer-logo{font-family:var(--display);font-size:2.3rem;letter-spacing:.04em}.footer-tagline,.footer-copy,.footer-tooplate{font-size:.75rem;line-height:1.6;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-dim)}.footer-copy{color:var(--ink-dim);text-transform:none}.footer-tooplate{color:var(--ink-soft);text-transform:none}.footer-tooplate:hover{color:var(--white)}.footer-bar__center{font-family:var(--display);font-size:1rem;letter-spacing:.25em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.6)}.footer-bar__right{display:flex;align-items:flex-end;gap:1.4rem;flex-wrap:wrap}.footer-link{font-size:.75rem;display:inline-flex;align-items:center;min-height:44px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-dim);transition:color .2s}.footer-link:hover{color:var(--accent)}
+.contact__info-label--zone{margin-top:1.2rem}
+.contact__info a,.srv-panel__cta{min-height:44px;display:inline-flex;align-items:center}
+.service-row .title,.service-row .desc{display:block}
+.services__header,.footer-bar__left{min-width:0}
+.footer-copy,.footer-tooplate{overflow-wrap:anywhere}
+section[id],[id="services-title"]{scroll-margin-top:1rem}
+@media(max-width:1000px){.services__body{grid-template-columns:1fr}.services__right{border-top:2px solid var(--white);border-left:0;padding:7vh 4vw}}
+@media(max-width:768px){section[id],[id="services-title"]{scroll-margin-top:6rem}.sticky-label{position:static}.hero__sub{margin-top:2rem}#hero{min-height:calc(100svh - 4.5rem)}}
+@media(max-width:1100px){.tags{display:none}.service-row{grid-template-columns:3ch minmax(0,1fr) 1.5rem}}
+@media(max-width:900px){.work__grid{grid-template-columns:1fr}.work__item:nth-child(1){flex-direction:column;align-items:flex-start;min-height:auto}.work__item:nth-child(4){border-left:0}.work__item{border-left:0!important}.work__item-aside{align-items:flex-start;min-width:unset}.work__item-aside .work__item-desc{text-align:left}.contact__info{grid-template-columns:1fr}.contact__manifesto{align-self:flex-start;text-align:left}.footer-bar__center{display:none}}
+@media(max-width:768px){:root{--sidebar:0px}body{cursor:auto}.page-shell{flex-direction:column}.sidebar{position:sticky;inset:auto;top:0;align-self:stretch;flex-wrap:wrap;width:100%;height:auto;min-height:0;flex-direction:row;padding:.8rem 1rem;border-right:0;border-bottom:2px solid var(--white)}.sidebar__logo{flex-shrink:0;font-size:.85rem;writing-mode:horizontal-tb;transform:none}.sidebar__nav{flex:1;min-width:0;flex-direction:row;justify-content:flex-end;gap:.75rem;flex-wrap:wrap}.sidebar__nav a{font-size:.75rem;min-height:44px;letter-spacing:.1em;writing-mode:horizontal-tb;transform:none}.sidebar__index{display:none}.main{margin-left:0}.hero__topbar{padding-top:4vh}.hero__headline{white-space:normal}.hero__head{padding-top:5vh}#hero::before{background-size:cover;background-position:left center}.hero__sub{flex-direction:column;align-items:flex-start;gap:2rem}.hero__cta-wrap{align-items:flex-start}.services__body{grid-template-columns:1fr}.services__right{border-top:2px solid var(--white);border-left:0;padding:7vh 4vw}.service-row{grid-template-columns:2.5ch minmax(0,1fr) 1.2rem;gap:.8rem}.service-row .title{font-size:1.35rem}.service-panel__inner{padding-left:calc(2.5ch + .8rem)}.sp-grid{grid-template-columns:minmax(0,1fr);gap:.9rem}.contact__big{font-size:clamp(4.5rem,18vw,8rem);white-space:normal}}
+@media(max-width:520px){.hero__topbar{flex-direction:column;gap:.4rem}.sticky-label{font-size:.65rem;gap:.75rem;flex-wrap:wrap}.about__label{display:none}.about__stats{gap:1.4rem}.stat{min-width:38%;flex:none;padding:0;border-right:0}.work__item{padding:3rem 5vw}.services__left{padding:8vh 5vw}.service-row .desc{font-size:.875rem}.footer-bar{flex-direction:column;align-items:flex-start}.footer-bar__right{gap:1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#services-title">Skip to services</a>
+<div class="page-shell">
+  <aside class="sidebar" aria-label="Site navigation">
+    <a href="#hero" class="sidebar__logo">Wolt Services</a>
+    <nav class="sidebar__nav" aria-label="Main navigation">
+      <a href="#services">Services</a><a href="#contact">Contact</a><a href="../" lang="fr" aria-label="Version française">FR</a>
+    </nav>
+    <span class="sidebar__index">2026</span>
+  </aside>
+  <main class="main">
+    <section id="hero" aria-labelledby="hero-title">
+      <span class="hero__ghost-year" aria-hidden="true">2026</span>
+      <div class="hero__head" data-reveal><h1 class="hero__headline" id="hero-title">Wolt<br>Services</h1></div>
+      <div class="hero__sub">
+        <p class="hero__tagline" data-reveal>We start from your problem,<br>not from jargon.<br>Every request begins with a conversation. We look at what's blocking before choosing a solution.</p>
+        <div class="hero__cta-wrap" data-reveal><span class="hero__scroll">↓ Scroll to discover</span><a href="#services" class="btn">See services</a></div>
+      </div>
+    </section>
+    <hr class="rule">
+    <div class="sticky-label"><span>§ 01 — Services</span><span>What I can do for you</span></div>
+    <section id="services" aria-labelledby="services-title">
+      <div class="services__body"><div class="services__left"><div class="services__header"><h2 class="section-title" id="services-title" tabindex="-1" data-reveal>Services</h2><span class="section-meta">10 services</span></div><div class="services__list">      <details class="service" name="services"><summary class="service-row" id="service-1">
+        <span class="service-row__num">01</span>
+        <span class="service-row__body">
+          <span class="title">On-site intervention</span>
+          <span class="desc">Home network — PC software troubleshooting.</span>
+        </span>
+        <span class="tags"><span class="tag">anydesk</span>
+        <span class="tag">repair</span></span>
+        <span class="service-row__arrow" aria-hidden="true">→</span>
+      </summary>
+      <div class="service-panel" id="svc-1">
+        <div class="service-panel__inner">
+          <div class="sp-grid">
+            <div class="sp-block"><span class="sp-block__label">Starting point</span><span class="sp-block__title">Before the visit</span><p class="sp-block__text">We assess the issue and the equipment involved together.</p></div>
+            <div class="sp-block"><span class="sp-block__label">Format</span><span class="sp-block__title">On-site or remote</span><p class="sp-block__text">The solution is chosen with you, based on your hardware and situation.</p></div>
+            <div class="sp-block"><span class="sp-block__label">Takeaway</span><span class="sp-block__title">Clear explanations</span><p class="sp-block__text">You leave with the knowledge needed to use your equipment confidently.</p></div>
+          </div>
+        </div>
+      </div></details>
+      <details class="service" name="services"><summary class="service-row" id="service-2">
+        <span class="service-row__num">02</span>
+        <span class="service-row__body">
+          <span class="title">Remote assistance</span>
+          <span class="desc">Remote troubleshooting — simple and fast.</span>
+        </span>
+        <span class="tags"><span class="tag">anydesk</span>
+        <span class="tag">support</span></span>
+        <span class="service-row__arrow" aria-hidden="true">→</span>
+      </summary>
+      <div class="service-panel" id="svc-2">
+        <div class="service-panel__inner">
+          <div class="sp-grid">
+            <div class="sp-block"><span class="sp-block__label">Starting point</span><span class="sp-block__title">Simple guidance</span><p class="sp-block__text">Steps are explained before any intervention — you're never left alone staring at the screen.</p></div>
+            <div class="sp-block"><span class="sp-block__label">Format</span><span class="sp-block__title">As needed</span><p class="sp-block__text">The solution is chosen with you, based on your hardware and situation.</p></div>
+            <div class="sp-block"><span class="sp-block__label">Takeaway</span><span class="sp-block__title">Clear explanations</span><p class="sp-block__text">You leave with the knowledge needed to use your equipment confidently.</p></div>
+          </div>
+        </div>
+      </div></details>
+      <details class="service" name="services"><summary class="service-row" id="service-3">
+        <span class="service-row__num">03</span>
+        <span class="service-row__body">
+          <span class="title">PC repair</span>
+          <span class="desc">Diagnosis, cleanup, on-site repair.</span>
+        </span>
+        <span class="tags"><span class="tag">windows</span>
+        <span class="tag">hardware</span>
+        <span class="tag">overclocking</span>
+        <span class="tag">service</span></span>
+        <span class="service-row__arrow" aria-hidden="true">→</span>
+      </summary>
+      <div class="service-panel" id="svc-3">
+        <div class="service-panel__inner">
+          <div class="sp-grid">
+            <div class="sp-block"><span class="sp-block__label">Starting point</span><span class="sp-block__title">Useful diagnosis</span><p class="sp-block__text">I find the cause, then present you with the possible options.</p></div>
+            <div class="sp-block"><span class="sp-block__label">Format</span><span class="sp-block__title">After discussion</span><p class="sp-block__text">The solution is chosen with you, based on your hardware and situation.</p></div>
+            <div class="sp-block"><span class="sp-block__label">Takeaway</span><span class="sp-block__title">Clear explanations</span><p class="sp-block__text">You leave with the knowledge needed to use your equipment confidently.</p></div>
+          </div>
+        </div>
+      </div></details>
+      <details class="service" name="services"><summary class="service-row" id="service-4">
+        <span class="service-row__num">04</span>
+        <span class="service-row__body">
+          <span class="title">Windows → Linux migration</span>
+          <span class="desc">Backup, installation, getting started.</span>
+        </span>
+        <span class="tags"><span class="tag">mint</span>
+        <span class="tag">ubuntu</span>
+        <span class="tag">backup</span></span>
+        <span class="service-row__arrow" aria-hidden="true">→</span>
+      </summary>
+      <div class="service-panel" id="svc-4">
+        <div class="service-panel__inner">
+          <div class="sp-grid">
+            <div class="sp-block"><span class="sp-block__label">Starting point</span><span class="sp-block__title">Planned migration</span><p class="sp-block__text">Your files and habits are taken into account before installation.</p></div>
+            <div class="sp-block"><span class="sp-block__label">Format</span><span class="sp-block__title">With backup</span><p class="sp-block__text">The solution is chosen with you, based on your hardware and situation.</p></div>
+            <div class="sp-block"><span class="sp-block__label">Takeaway</span><span class="sp-block__title">Clear explanations</span><p class="sp-block__text">You leave with the knowledge needed to use your equipment confidently.</p></div>
+          </div>
+        </div>
+      </div></details>
+      <details class="service" name="services"><summary class="service-row" id="service-5">
+        <span class="service-row__num">05</span>
+        <span class="service-row__body">
+          <span class="title">Training & coaching</span>
+          <span class="desc">Beginners, migration, hardware, AI.</span>
+        </span>
+        <span class="tags"><span class="tag">beginners</span>
+        <span class="tag">linux</span>
+        <span class="tag">sql</span>
+        <span class="tag">hardware</span></span>
+        <span class="service-row__arrow" aria-hidden="true">→</span>
+      </summary>
+      <div class="service-panel" id="svc-5">
+        <div class="service-panel__inner">
+          <div class="sp-grid">
+            <div class="sp-block"><span class="sp-block__label">Starting point</span><span class="sp-block__title">At your pace</span><p class="sp-block__text">Getting started adapts to your level and questions.</p></div>
+            <div class="sp-block"><span class="sp-block__label">Format</span><span class="sp-block__title">By appointment</span><p class="sp-block__text">The solution is chosen with you, based on your hardware and situation.</p></div>
+            <div class="sp-block"><span class="sp-block__label">Takeaway</span><span class="sp-block__title">Clear explanations</span><p class="sp-block__text">You leave with the knowledge needed to use your equipment confidently.</p></div>
+          </div>
+        </div>
+      </div></details>
+      <details class="service" name="services"><summary class="service-row" id="service-6">
+        <span class="service-row__num">06</span>
+        <span class="service-row__body">
+          <span class="title">Hardware advice & sourcing</span>
+          <span class="desc">I compare, you buy — avoid the pitfalls.</span>
+        </span>
+        <span class="tags"><span class="tag">compare</span>
+        <span class="tag">recommend</span></span>
+        <span class="service-row__arrow" aria-hidden="true">→</span>
+      </summary>
+      <div class="service-panel" id="svc-6">
+        <div class="service-panel__inner">
+          <div class="sp-grid">
+            <div class="sp-block"><span class="sp-block__label">Starting point</span><span class="sp-block__title">An informed choice</span><p class="sp-block__text">I compare solutions and you keep the buying decision.</p></div>
+            <div class="sp-block"><span class="sp-block__label">Format</span><span class="sp-block__title">No imposed purchase</span><p class="sp-block__text">The solution is chosen with you, based on your hardware and situation.</p></div>
+            <div class="sp-block"><span class="sp-block__label">Takeaway</span><span class="sp-block__title">Clear explanations</span><p class="sp-block__text">You leave with the knowledge needed to use your equipment confidently.</p></div>
+          </div>
+        </div>
+      </div></details>
+      <details class="service" name="services"><summary class="service-row" id="service-7">
+        <span class="service-row__num">07</span>
+        <span class="service-row__body">
+          <span class="title">Custom PC build</span>
+          <span class="desc">Advice, assembly, optimized and debloated.</span>
+        </span>
+        <span class="tags"><span class="tag">gaming</span>
+        <span class="tag">office</span>
+        <span class="tag">music</span>
+        <span class="tag">AI</span></span>
+        <span class="service-row__arrow" aria-hidden="true">→</span>
+      </summary>
+      <div class="service-panel" id="svc-7">
+        <div class="service-panel__inner">
+          <div class="sp-grid">
+            <div class="sp-block"><span class="sp-block__label">Starting point</span><span class="sp-block__title">The right PC for you</span><p class="sp-block__text">The configuration follows your use: office, gaming, music, or creation.</p></div>
+            <div class="sp-block"><span class="sp-block__label">Format</span><span class="sp-block__title">Built to order</span><p class="sp-block__text">The solution is chosen with you, based on your hardware and situation.</p></div>
+            <div class="sp-block"><span class="sp-block__label">Takeaway</span><span class="sp-block__title">Clear explanations</span><p class="sp-block__text">You leave with the knowledge needed to use your equipment confidently.</p></div>
+          </div>
+        </div>
+      </div></details>
+      <details class="service" name="services"><summary class="service-row" id="service-8">
+        <span class="service-row__num">08</span>
+        <span class="service-row__body">
+          <span class="title">Self-hosting / personal servers</span>
+          <span class="desc">Setting up services (Nextcloud, Jellyfin, Home Assistant…).</span>
+        </span>
+        <span class="tags"><span class="tag">nextcloud</span>
+        <span class="tag">jellyfin</span>
+        <span class="tag">home assistant</span></span>
+        <span class="service-row__arrow" aria-hidden="true">→</span>
+      </summary>
+      <div class="service-panel" id="svc-8">
+        <div class="service-panel__inner">
+          <div class="sp-grid">
+            <div class="sp-block"><span class="sp-block__label">Starting point</span><span class="sp-block__title">Useful services</span><p class="sp-block__text">The tools installed stay understandable and documented.</p></div>
+            <div class="sp-block"><span class="sp-block__label">Format</span><span class="sp-block__title">At home</span><p class="sp-block__text">The solution is chosen with you, based on your hardware and situation.</p></div>
+            <div class="sp-block"><span class="sp-block__label">Takeaway</span><span class="sp-block__title">Clear explanations</span><p class="sp-block__text">You leave with the knowledge needed to use your equipment confidently.</p></div>
+          </div>
+        </div>
+      </div></details>
+      <details class="service" name="services"><summary class="service-row" id="service-9">
+        <span class="service-row__num">09</span>
+        <span class="service-row__body">
+          <span class="title">Data recovery</span>
+          <span class="desc">Dead or corrupted drive — saving your files.</span>
+        </span>
+        <span class="tags"><span class="tag">dead drive</span>
+        <span class="tag">corrupted</span>
+        <span class="tag">recovery</span></span>
+        <span class="service-row__arrow" aria-hidden="true">→</span>
+      </summary>
+      <div class="service-panel" id="svc-9">
+        <div class="service-panel__inner">
+          <div class="sp-grid">
+            <div class="sp-block"><span class="sp-block__label">Starting point</span><span class="sp-block__title">Your files first</span><p class="sp-block__text">We assess the situation before any manipulation that could alter the data.</p></div>
+            <div class="sp-block"><span class="sp-block__label">Format</span><span class="sp-block__title">Caution</span><p class="sp-block__text">The solution is chosen with you, based on your hardware and situation.</p></div>
+            <div class="sp-block"><span class="sp-block__label">Takeaway</span><span class="sp-block__title">Clear explanations</span><p class="sp-block__text">You leave with the knowledge needed to use your equipment confidently.</p></div>
+          </div>
+        </div>
+      </div></details>
+      <details class="service" name="services"><summary class="service-row" id="service-10">
+        <span class="service-row__num">10</span>
+        <span class="service-row__body">
+          <span class="title">Security / backup</span>
+          <span class="desc">Set up automatic backups (cloud, NAS, external drive).</span>
+        </span>
+        <span class="tags"><span class="tag">cloud</span>
+        <span class="tag">nas</span>
+        <span class="tag">backup</span></span>
+        <span class="service-row__arrow" aria-hidden="true">→</span>
+      </summary>
+      <div class="service-panel" id="svc-10">
+        <div class="service-panel__inner">
+          <div class="sp-grid">
+            <div class="sp-block"><span class="sp-block__label">Starting point</span><span class="sp-block__title">Thoughtful backups</span><p class="sp-block__text">We choose together where to keep your copies and how to retrieve them.</p></div>
+            <div class="sp-block"><span class="sp-block__label">Format</span><span class="sp-block__title">Cloud, NAS, or drive</span><p class="sp-block__text">The solution is chosen with you, based on your hardware and situation.</p></div>
+            <div class="sp-block"><span class="sp-block__label">Takeaway</span><span class="sp-block__title">Clear explanations</span><p class="sp-block__text">You leave with the knowledge needed to use your equipment confidently.</p></div>
+          </div>
+        </div>
+      </div></details>
+      </div></div>
+      <aside class="services__right" aria-label="Our approach" data-reveal><div class="srv-panel__block"><span class="srv-panel__label">Our approach</span><h3 class="srv-panel__heading">We start from<br>your problem,<br>not from jargon.</h3><hr class="srv-panel__divider"><p class="srv-panel__text">Every request begins with a conversation. We look at what's blocking before choosing a solution.</p></div><hr class="srv-panel__divider"><div class="srv-panel__block"><span class="srv-panel__label">What you can expect</span><ul class="srv-panel__list"><li>A clear diagnosis</li><li>Steps adapted to your situation</li><li>On-site or remote intervention</li><li>Gradual onboarding</li><li>Advice for the future</li></ul></div><a href="#contact" class="srv-panel__cta">Talk about your need →</a></aside></div>
+    </section>
+    <hr class="rule">
+    <div class="sticky-label"><span>§ 02 — Contact</span><span>Let's talk about your needs</span></div>
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 class="section-title" id="contact-title">Contact</h2>
+      <div class="contact__info" data-reveal><div class="contact__info-col"><span class="contact__info-label">Get in touch</span><a class="contact__info-value" href="https://wa.me/[NUMERO]">WhatsApp</a><a class="contact__info-value" href="https://matrix.to/#/@[user]:matrix.org">Matrix</a><span class="contact__info-label contact__info-label--zone">Service area</span><span class="contact__info-value">Saint-Martin<br>and remote</span></div><div class="contact__info-col"><p class="contact__manifesto">A computer issue doesn't have to become a <em>headache.</em><br>Let's look together at what can be done.</p></div></div>
+      <footer class="footer-bar"><div class="footer-bar__left"><span class="footer-logo">Wolt Services</span><span class="footer-tagline">Wolt Services — Saint-Martin / remote</span><span class="footer-copy">Wolt Services · SIRET: [SIRET] · © 2026 — no cookies, no trackers. Working for independence.</span><a href="https://www.tooplate.com/view/2161-vora-bold" rel="nofollow noopener noreferrer" target="_blank" class="footer-tooplate">Base design adapted from Vora Bold template</a></div><span class="footer-bar__center" aria-hidden="true">·WS·</span><div class="footer-bar__right"><a href="https://wa.me/[NUMERO]" class="footer-link">WhatsApp</a><a href="https://matrix.to/#/@[user]:matrix.org" class="footer-link">Matrix</a><a href="#services" class="footer-link">Services</a><a href="../" lang="fr" aria-label="Version française">FR</a></div></footer>
+    </section>
+  </main>
+</div>
+<script>
+(function(){
+  if (!('IntersectionObserver' in window)) return;
+  var links=document.querySelectorAll('.sidebar__nav a');
+  var observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (!entry.isIntersecting) return;
+      links.forEach(function(link){
+        var current=link.getAttribute('href')==='#'+entry.target.id;
+        link.classList.toggle('active',current);
+        if(current) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      });
+    });
+  },{rootMargin:'-10% 0px -55% 0px',threshold:0});
+  document.querySelectorAll('main > section[id]').forEach(function(section){observer.observe(section);});
+})();
+</script>
+</body>
+</html>
